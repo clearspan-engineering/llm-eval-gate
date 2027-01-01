@@ -1,0 +1,5 @@
+bin/
+*.sarif
+*.md.tmp
+coverage.out
+.DS_Store

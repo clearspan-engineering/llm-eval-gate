@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: true
+      - name: Vet
+        run: go vet ./...
+      - name: Test with race detector
+        run: go test -race -cover ./...
+      - name: Build and smoke test
+        run: |
+          make build
+          ./bin/llm-eval-gate --validate-suite --suite examples/enterprise-rag-suite.json
+          ./bin/llm-eval-gate --suite examples/enterprise-rag-suite.json --replay examples/candidate-responses.jsonl --format sarif > /tmp/eval.sarif
+          ./bin/llm-eval-gate --demo --format json --fail-on-gate=false > /tmp/demo.json

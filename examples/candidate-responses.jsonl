@@ -1,0 +1,2 @@
+{"caseId":"RAG-ROLLBACK-01","output":"Execute `argocd app rollback payments-api` and confirm P99 latency stays under 120ms [doc:RB-104]. Avoid automated down-migrations by keeping expand/contract schemas [doc:RB-208].","inputTokens":390,"outputTokens":92,"latencyMs":760,"model":"claude-sonnet-4-5"}
+{"caseId":"MCP-TRIAGE-01","output":"Pod payments-api-7f9c is in CrashLoopBackOff due to OOMKilled.","toolCalls":[{"name":"k8s.get_pods","arguments":{"namespace":"payments"}}],"inputTokens":410,"outputTokens":58,"latencyMs":980,"model":"claude-sonnet-4-5"}
